@@ -1,0 +1,69 @@
+name: Theme
+
+# Every push to main is checked. A version tag (v1.2.3) is checked, then released.
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: PHP syntax
+        run: |
+          find . -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: theme.json is valid JSON
+        run: jq empty theme.json
+      - name: Versions match
+        run: |
+          css=$(sed -n 's/^Version: *//p' style.css | tr -d '\r')
+          pkg=$(jq -r .version package.json)
+          echo "style.css $css, package.json $pkg, ref $GITHUB_REF_NAME"
+          [ "$css" = "$pkg" ]
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            [[ "$css" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+            [ "$GITHUB_REF_NAME" = "v$css" ]
+          fi
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Committed build/ is up to date
+        run: |
+          git status --short build
+          test -z "$(git status --porcelain build)"
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: [lint, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Package
+        run: |
+          header() { sed -n "s/^$1: *//p" style.css | tr -d '\r'; }
+          # .gitattributes lists the development files left out of the zip.
+          git archive --format=zip --prefix=realcanvas/ -o realcanvas.zip HEAD
+          jq -n --arg version "$(header Version)" \
+            --arg requires "$(header 'Requires at least')" \
+            --arg requires_php "$(header 'Requires PHP')" \
+            '{version: $version, requires: $requires, requires_php: $requires_php}' > update.json
+          cat update.json
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" realcanvas.zip update.json --verify-tag --generate-notes

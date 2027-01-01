@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "realcanvas/hero-slider",
+  "version": "1.0.0",
+  "title": "Hero slider",
+  "category": "theme",
+  "icon": "slides",
+  "description": "The big slides at the top of the homepage. Add, remove or reorder up to five slides.",
+  "textdomain": "realcanvas",
+  "allowedBlocks": [
+    "realcanvas/hero-slide"
+  ],
+  "supports": {
+    "html": false,
+    "align": false,
+    "anchor": false,
+    "className": false,
+    "customClassName": false,
+    "multiple": false,
+    "reusable": false,
+    "color": false,
+    "typography": false,
+    "spacing": false
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php"
+}

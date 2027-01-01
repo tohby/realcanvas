@@ -1,0 +1,71 @@
+/* Appearance → Brand. --rc-paper / --rc-ink / --rc-line come from the
+   theme palette (inline style added in inc/brand.php). */
+.rc-brand-preview {
+	display: flex;
+	align-items: center;
+	gap: 24px;
+	box-sizing: border-box;
+	max-width: 560px;
+	min-height: 120px;
+	padding: 28px 32px;
+	border: 1px solid var(--rc-line);
+}
+.rc-brand-preview--paper {
+	background: var(--rc-paper);
+}
+.rc-brand-preview--ink {
+	background: var(--rc-ink);
+	border-color: var(--rc-ink);
+	color: var(--rc-paper);
+}
+.rc-brand-preview .rc-brand-img {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	height: 46px;
+	object-fit: contain;
+}
+/* Site icon: shown at 512px (scaled down on narrow screens) and at 32px. */
+.rc-brand-preview--icon {
+	flex-wrap: wrap;
+	align-items: flex-end;
+	max-width: none;
+}
+.rc-brand-preview--icon > .rc-brand-img {
+	width: min(512px, 100%);
+	height: auto;
+	aspect-ratio: 1;
+	border: 1px solid var(--rc-line);
+}
+.rc-brand-small {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	font-size: 12px;
+	color: #50575e;
+}
+.rc-brand-preview .rc-brand-img--32 {
+	width: 32px;
+	height: 32px;
+	border: 1px solid var(--rc-line);
+}
+.rc-brand-status {
+	margin: 8px 0 0;
+	color: #50575e;
+}
+.rc-brand-warning {
+	display: block;
+	color: #b32d2e;
+	font-weight: 600;
+}
+.rc-brand-actions {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin: 8px 0 4px;
+}
+.rc-brand-actions [hidden],
+.rc-brand-status [hidden] {
+	display: none;
+}

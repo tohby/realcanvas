@@ -1,0 +1,111 @@
+/* Editor only: slides stacked, every text typed in place. */
+.rc-hero-editor {
+	max-width: none !important;
+	padding: 24px var(--wp--style--root--padding-right, 40px) 40px var(--wp--style--root--padding-left, 40px);
+}
+
+.rc-hero-editor__note,
+.rc-slide-editor__count {
+	margin: 0 0 16px;
+	font-size: 13px;
+	color: var(--wp--preset--color--ink-muted);
+}
+
+.rc-hero-editor__slides {
+	display: grid;
+	gap: 40px;
+}
+
+.rc-slide-editor {
+	max-width: 1200px !important;
+	margin-block: 0;
+	padding-top: 16px;
+	border-top: 1px solid var(--wp--preset--color--line);
+
+	.rc-slide-editor__count {
+		font-weight: 600;
+		color: var(--wp--preset--color--ink);
+	}
+
+	textarea.block-editor-plain-text {
+		display: block;
+		width: 100%;
+		padding: 0;
+		font: inherit;
+		letter-spacing: inherit;
+		text-transform: inherit;
+		color: inherit;
+		background: transparent;
+		border: 0;
+		resize: none;
+	}
+
+	textarea.rc-slide-editor__emphasis {
+		font-style: italic;
+		color: var(--wp--preset--color--accent);
+	}
+
+	/* These double as textareas, so restate what `font: inherit` resets. */
+	textarea.rc-slide__number {
+		font-size: var(--wp--preset--font-size--label);
+		font-weight: 600;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--wp--preset--color--accent);
+	}
+
+	textarea.rc-slide__title {
+		font-family: var(--wp--preset--font-family--display);
+		font-size: 1.5rem;
+		font-style: italic;
+	}
+
+	textarea.rc-slide__meta {
+		font-size: var(--wp--preset--font-size--small);
+		color: var(--wp--preset--color--ink-muted);
+	}
+
+	.rc-slide__placard {
+		width: 320px;
+	}
+}
+
+.rc-slide-editor__eyebrow {
+	font-size: var(--wp--preset--font-size--label);
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--accent);
+}
+
+.rc-slide-editor__button {
+	position: relative;
+	min-width: 210px;
+
+	.wp-block-button__link {
+		width: 100%;
+		box-sizing: border-box;
+	}
+}
+
+.rc-slide-editor__link.components-button {
+	position: absolute;
+	top: -12px;
+	right: -12px;
+	background: #fff;
+
+	&.is-primary {
+		background: var(--wp-components-color-accent, #3858e9);
+	}
+}
+
+.rc-slide-editor__photo.components-button {
+	position: absolute;
+	top: 16px;
+	right: 16px;
+}
+
+.rc-slide-editor__alt {
+	margin-top: 16px;
+	font-size: 13px;
+}

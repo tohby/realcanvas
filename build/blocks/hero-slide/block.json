@@ -1,0 +1,96 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "realcanvas/hero-slide",
+  "version": "1.0.0",
+  "title": "Hero slide",
+  "category": "theme",
+  "icon": "cover-image",
+  "description": "One slide: photo, headline, two buttons and a gallery placard.",
+  "textdomain": "realcanvas",
+  "parent": [
+    "realcanvas/hero-slider"
+  ],
+  "usesContext": [
+    "realcanvas/slideIndex"
+  ],
+  "attributes": {
+    "imageId": {
+      "type": "integer",
+      "default": 0
+    },
+    "imageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "imageAlt": {
+      "type": "string",
+      "default": ""
+    },
+    "defaultImage": {
+      "type": "string",
+      "default": ""
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": ""
+    },
+    "headline": {
+      "type": "string",
+      "default": ""
+    },
+    "emphasis": {
+      "type": "string",
+      "default": ""
+    },
+    "headlineEnd": {
+      "type": "string",
+      "default": ""
+    },
+    "body": {
+      "type": "string",
+      "default": ""
+    },
+    "primaryText": {
+      "type": "string",
+      "default": ""
+    },
+    "primaryUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "secondaryText": {
+      "type": "string",
+      "default": ""
+    },
+    "secondaryUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "placardNumber": {
+      "type": "string",
+      "default": ""
+    },
+    "placardTitle": {
+      "type": "string",
+      "default": ""
+    },
+    "placardMeta": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": false,
+    "anchor": false,
+    "className": false,
+    "customClassName": false,
+    "reusable": false,
+    "color": false,
+    "typography": false,
+    "spacing": false
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}
