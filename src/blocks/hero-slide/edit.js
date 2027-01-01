@@ -12,6 +12,17 @@ import { useDispatch, useSelect } from '@wordpress/data';
 import { store as editorStore } from '@wordpress/editor';
 import { useEffect, useState } from '@wordpress/element';
 
+// Drawn here: the editor canvas doesn't load Dashicons.
+const linkIcon = (
+	<svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
+		<path
+			d="M10 8H8a4 4 0 0 0 0 8h2m4-8h2a4 4 0 0 1 0 8h-2m-5-4h6"
+			stroke="currentColor"
+			strokeWidth="1.5"
+		/>
+	</svg>
+);
+
 /* A button you type on, with a link icon that opens the link picker. */
 function SlideButton( { text, url, isOutline, label, onText, onUrl } ) {
 	const [ isOpen, setIsOpen ] = useState( false );
@@ -35,7 +46,7 @@ function SlideButton( { text, url, isOutline, label, onText, onUrl } ) {
 			</div>
 			<Button
 				className="rc-slide-editor__link"
-				icon="admin-links"
+				icon={ linkIcon }
 				size="small"
 				variant={ url ? 'secondary' : 'primary' }
 				aria-expanded={ isOpen }

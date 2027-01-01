@@ -1,5 +1,7 @@
 /* Editor only: slides stacked, every text typed in place. */
 .rc-hero-editor {
+	--rc-gap: 32px;
+
 	max-width: none !important;
 	padding: 24px var(--wp--style--root--padding-right, 40px) 40px var(--wp--style--root--padding-left, 40px);
 }
@@ -93,6 +95,10 @@
 	top: -12px;
 	right: -12px;
 	background: #fff;
+
+	svg {
+		fill: none;
+	}
 
 	&.is-primary {
 		background: var(--wp-components-color-accent, #3858e9);

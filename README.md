@@ -11,6 +11,7 @@ Custom block theme for realcanvasofficiel.com, built from the Figma design
 | Frames, placards, product grid tweaks | `assets/css/theme.css` | Developer |
 | Header / footer | `parts/*.html` | Developer |
 | Page layouts | `templates/*.html` | Developer |
+| Hero slider (the block) | `src/blocks/` → built into `build/blocks/` | Developer |
 | Homepage sections | `patterns/*.php` → inserted into the **Home** page | Developer writes them, owner edits the words and images |
 | Homepage words, images, products, other pages | WordPress database | Shop owner |
 
@@ -55,7 +56,7 @@ rearranges it.
   files and are deliberately not in the editor palette.
 - **No new accent colours. Artwork is the colour; the UI stays neutral.**
 - **Logo:** `core/site-logo` in the header (46px tall, 33px in the compact
-  header) and the footer (40px, block style *Reversed (dark backgrounds)*,
+  header) and the footer (46px, 39px on phones, block style *Reversed (dark backgrounds)*,
   `is-style-reversed`). Both blocks are locked (can't be moved or removed).
   See *Brand assets* below for where to change it.
 
@@ -94,6 +95,44 @@ Three fields, each with Select / Replace / Remove and a live preview:
   swap happens when the page is rendered.
 - Code: `inc/brand.php` (page, validation, defaults, footer swap),
   `assets/js/brand-admin.js`, `assets/css/brand-admin.css`.
+
+## The hero slider
+
+The top of the homepage is a custom block, `realcanvas/hero-slider`, holding
+one to five `realcanvas/hero-slide` blocks.
+
+- **For the owner:** in Pages → Home the slides are stacked ("Slide 1 of 3").
+  Type straight onto them, *Replace photo* for the picture, the link icon on a
+  button for its address, arrows in the toolbar to reorder. Every photo needs
+  a description (alt text); the page can't be saved without one. Photos look
+  best at 1160 × 1400px or larger, portrait.
+- **On the site:** changes every 6 seconds and pauses on hover, on keyboard
+  focus and in a hidden tab. Arrows, progress bars, ← → keys and swipe all
+  work. Visitors who ask for reduced motion get no autoplay and no movement.
+  Without JavaScript the first slide shows on its own.
+- **How it's built:** [Splide](https://splidejs.com) handles state, swipe and
+  accessibility; every animation is plain CSS driven by its `is-active` class.
+  The script and styles load only on pages that use the block. No CDN, jQuery
+  or animation library.
+
+```bash
+npm install        # once
+npm run start      # rebuild while you edit src/blocks
+npm run build      # before committing; build/ is committed
+```
+
+## Product cards, counts and the newsletter form
+
+- **Product cards** read two product attributes: *Size* ("Abstract · from A3",
+  from the first size listed) and *Finish* (the coloured dots: Black Oak,
+  Natural Ash, Walnut, Gallery White, Brushed Brass). Without them the card
+  leaves that part out. Code: `inc/woocommerce.php`.
+- **Collection cards** count the products in the categories `music`, `anime`,
+  `sports` and `quotes`, and say "Explore" while a category is empty.
+- **Newsletter:** the section uses the first enabled MailPoet form. Create one
+  (email field with its label inside, button "Subscribe") *before* the Home
+  page is built; with no form the section shows a button to `/newsletter/`.
+  The look comes from `theme.css`, not MailPoet's form designer.
 
 ## Why the editor stays tidy
 
@@ -181,12 +220,12 @@ domain in those URLs after a migration (WP-CLI `search-replace` fixes it).
 
 ## Placeholder content to replace
 
-- `assets/images/hero.png`, `studio.png`, `art-*.png`: design mockups, not
+- `assets/images/hero-*.jpg`, `studio.jpg`, `art-*.png`: design mockups, not
   real products. Replace with real photos.
 - Finish prices (+$10, +$15 …), "Ochre Bloom, 2026", links like
   `/custom-framing/`, `/newsletter/`, social URLs.
-- The newsletter button links to `/newsletter/`; swap in a real form block
-  (MailPoet, Jetpack, etc.) once you pick a provider.
+- `assets/images/hero.png` and `studio.png` belong to the old homepage and are
+  no longer used.
 
 ## Fonts
 

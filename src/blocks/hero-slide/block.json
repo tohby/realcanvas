@@ -8,7 +8,7 @@
 	"icon": "cover-image",
 	"description": "One slide: photo, headline, two buttons and a gallery placard.",
 	"textdomain": "realcanvas",
-	"parent": [ "realcanvas/hero-slider" ],
+	"ancestor": [ "realcanvas/hero-slider" ],
 	"usesContext": [ "realcanvas/slideIndex" ],
 	"attributes": {
 		"imageId": { "type": "integer", "default": 0 },

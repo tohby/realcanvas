@@ -7,6 +7,8 @@
    (Figma text styles) go with it, whatever element uses it. */
 body {
 	font-optical-sizing: auto; /* Bodoni Moda: sturdier cuts at small sizes */
+	-webkit-font-smoothing: antialiased; /* macOS otherwise thickens the hairlines */
+	-moz-osx-font-smoothing: grayscale;
 }
 .has-label-font-size { line-height: 1.3; }
 .has-small-font-size { line-height: 1.5; }
@@ -439,7 +441,7 @@ p.is-style-eyebrow.has-text-align-center {
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	font-size: clamp(1.375rem, 1.2357rem + 0.5714vw, 1.75rem);
+	font-size: clamp(1.375rem, 1.2357rem + 0.5714vw, 1.75rem) !important; /* between two presets */
 	line-height: 1.1;
 	letter-spacing: 0;
 }
@@ -563,6 +565,7 @@ p.is-style-eyebrow.has-text-align-center {
 	max-height: 80%;
 	margin: 0;
 	object-fit: contain;
+	box-shadow: var(--wp--preset--shadow--frame);
 }
 .wc-block-product .wc-block-components-product-image a { display: contents; }
 .woocommerce ul.products li.product .woocommerce-loop-product__title,
@@ -632,6 +635,48 @@ p.is-style-eyebrow.has-text-align-center {
 	line-height: 1.3;
 }
 
+/* WooCommerce's block grid (shop and category pages): the same card. Its
+   inline styles and preset classes are why some rules need !important. */
+.wc-block-product-template.wc-block-product-template { row-gap: 3.5rem; }
+.rc-product-stage:empty { display: none; } /* classic hook, run again by the block grid */
+.wc-block-product {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	grid-template-rows: auto auto auto 1fr;
+	align-items: baseline;
+	column-gap: 1rem;
+	row-gap: 6px;
+}
+.wc-block-product > * {
+	grid-column: 1 / -1;
+	margin: 0 !important;
+}
+.wc-block-product .wc-block-components-product-image {
+	position: relative;
+	grid-row: 1;
+	width: 100%;
+	margin-bottom: 14px !important;
+}
+.wc-block-product .wc-block-components-product-image img {
+	aspect-ratio: auto !important; /* posters are never cropped */
+}
+.wc-block-product .wp-block-post-title {
+	grid-row: 2;
+	grid-column: 1;
+	font-size: var(--wp--preset--font-size--display-s) !important;
+	line-height: 1.25 !important;
+	text-align: left !important;
+}
+.wc-block-product .wp-block-woocommerce-product-price {
+	grid-row: 2;
+	grid-column: 2;
+}
+.wc-block-product .wc-block-components-product-price {
+	font-size: var(--wp--preset--font-size--medium) !important;
+	text-align: right !important;
+}
+.wc-block-product .wc-block-components-product-button { display: none; }
+
 /* ---------- Studio ----------------------------------------------------- */
 .rc-studio {
 	gap: clamp(1.375rem, 6.6667vw, 6rem);
@@ -667,6 +712,7 @@ p.is-style-eyebrow.has-text-align-center {
 .rc-finishes { gap: clamp(1.375rem, 5.5556vw, 5rem); }
 .rc-finishes > .rc-stack { --rc-stack: clamp(1.375rem, 1.3286rem + 0.1905vw, 1.5rem); }
 .rc-finishes__intro { max-width: 380px; }
+.rc-finishes h2 { margin-inline-end: -1rem; } /* keeps it on one line at 1440px */
 /* The image is the flat wood; the mat is drawn on top, 16px in on all four
    sides, so the frame is even at any size. */
 .rc-swatch.wp-block-image {
@@ -765,7 +811,7 @@ p.is-style-eyebrow.has-text-align-center {
 	font-weight: 600 !important;
 	line-height: 1.3 !important;
 	letter-spacing: 0.14em !important;
-	text-transform: uppercase;
+	text-transform: uppercase !important;
 	cursor: pointer;
 }
 .rc-newsletter .mailpoet_submit:hover {
@@ -777,6 +823,8 @@ p.is-style-eyebrow.has-text-align-center {
 }
 
 /* ---------- Footer ----------------------------------------------------- */
+/* No strip of page background between the last section and the footer. */
+.wp-block-post-content + .wp-block-template-part { margin-block-start: 0; }
 .rc-footer {
 	padding-top: clamp(3.5rem, 2.7571rem + 3.0476vw, 5.5rem);
 	padding-bottom: clamp(1.75rem, 1.5643rem + 0.7619vw, 2.25rem);
@@ -919,6 +967,17 @@ p.is-style-eyebrow.has-text-align-center {
 	}
 	.rc-product-meta,
 	.rc-product-finishes { display: none; }
+	.wc-block-product-template.wc-block-product-template { row-gap: 1.75rem; }
+	.wc-block-product { grid-template-rows: auto auto 1fr; }
+	.wc-block-product .wc-block-components-product-image { margin-bottom: 4px !important; }
+	.wc-block-product .wp-block-woocommerce-product-price {
+		grid-row: 3;
+		grid-column: 1;
+	}
+	.wc-block-product .wc-block-components-product-price {
+		font-size: var(--wp--preset--font-size--small) !important;
+		text-align: left !important;
+	}
 
 	.rc-studio > .wp-block-column.wp-block-column { flex: 0 0 100%; }
 	.rc-studio .wp-block-image img { aspect-ratio: 350 / 250; }
@@ -928,6 +987,16 @@ p.is-style-eyebrow.has-text-align-center {
 	}
 	.rc-step__number { flex-basis: 28px; }
 
+	/* Finishes: intro, swatches, sizes, then the button last. */
+	.rc-finishes.rc-finishes {
+		flex-direction: column;
+		flex-wrap: nowrap !important;
+		align-items: stretch !important;
+	}
+	.rc-finishes > .rc-stack { display: contents; }
+	.rc-finishes > .rc-stack > * + * { margin-block-start: 0; }
+	.rc-finishes > .rc-stack > .wp-block-buttons { order: 1; }
+	.rc-finishes h2 { margin-inline-end: 0; }
 	.rc-finishes__intro { max-width: none; }
 	.rc-swatches.rc-swatches { gap: 10px; }
 	.rc-swatches .wp-block-column > p { display: none; }
@@ -948,6 +1017,10 @@ p.is-style-eyebrow.has-text-align-center {
 		gap: 16px;
 	}
 	.rc-newsletter .mailpoet_form { padding-top: 0 !important; }
+	.rc-newsletter .mailpoet_submit {
+		padding-inline: 26px 52px !important;
+		background-position: calc(50% + 50px) center !important;
+	}
 
 	.rc-footer .rc-footer-logo.wp-block-site-logo img { height: 39px; }
 	.rc-footer__top {

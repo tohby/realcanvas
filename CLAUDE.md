@@ -21,6 +21,9 @@ studio wp eval 'realcanvas_create_home_page();' # rebuild Home page (only if opt
 studio wp option delete realcanvas_home_created # allow the Home page to be rebuilt
 studio wp post list --post_type=wp_template,wp_template_part,wp_global_styles --fields=ID,post_name,post_type
                                                 # DB overrides of theme files (should be empty)
+npm install                                     # in the theme folder, once: block build tools
+npm run start                                   # rebuild blocks while editing src/blocks
+npm run build                                   # build/blocks (committed; run before every commit that touches src/)
 php -l functions.php                            # syntax check after PHP edits
 ```
 
@@ -37,6 +40,9 @@ owner should edit into a template file.
 | Header / footer | `parts/header.html`, `parts/footer.html` |
 | Page layouts | `templates/*.html` (homepage uses `page-canvas.html`) |
 | Homepage sections | `patterns/*.php`, copied into the **Home** page once |
+| Hero slider block | `src/blocks/*` (source), `build/blocks/*` (built, never edit) |
+| Block registration, collection counts, hero images, newsletter form lookup | `inc/blocks.php` |
+| Product card markup (stage, meta line, finish dots) | `inc/woocommerce.php` |
 | Editor guardrails, block styles, Home page setup | `functions.php` |
 | Logo, reversed logo, favicon (Appearance → Brand) | `inc/brand.php`, `assets/brand/` |
 | Updates from GitHub releases (see README, *Releasing an update*) | `inc/updater.php`, `.github/workflows/theme.yml` |
@@ -49,16 +55,32 @@ Colours (theme.json slugs): `wall` #F3EEE6 (page bg), `wall-deep` #E8E0D3,
 #7CC4C1 ("Accent on dark", only on `ink` backgrounds), `frame-black` #1E1A17.
 
 Where the accent goes: eyebrow labels (`accent` on light sections,
-`accent-on-dark` on ink), the hero's italic "cultured", the hero placard
-number, the header's current-page line and cart badge, button and link
+`accent-on-dark` on ink), the italic emphasis word in headlines, the hero
+placard number, the active progress bar, the header's current-page line and cart badge, button and link
 hover. On ink sections: ✦ separators in the category strip, studio
 numerals and links, footer column headings.
 
 Logo colours: teal #008080 + coral #FF6F61. They live **only inside the logo
 files** and are not in the editor palette; teal reaches the UI only through
 `accent`. The logo is a `core/site-logo` block (header 46px tall, 33px in
-the compact header; footer 40px with the `is-style-reversed` block style),
+the compact header; footer 46px, 39px on phones, with the `is-style-reversed` block style),
 locked in both parts.
+
+## Hero slider (`realcanvas/hero-slider`)
+
+- Parent block: InnerBlocks of `realcanvas/hero-slide` only, 1 to 5 slides,
+  three by default. Keep `ancestor` (not `parent`) in the slide's block.json:
+  `parent` lets WordPress insert past the maximum.
+- Slide attributes: `imageId`, `imageUrl`, `imageAlt` (required, locks saving),
+  `defaultImage` (bundled file name), `eyebrow`, `headline`, `emphasis`,
+  `headlineEnd` (one line each), `body`, `primaryText`/`primaryUrl`,
+  `secondaryText`/`secondaryUrl`, `placardNumber`, `placardTitle`,
+  `placardMeta`. No colour, font or spacing controls: keep it that way.
+- Both are dynamic (`render.php`), so markup changes never invalidate content.
+  Only slide 1 is an `<h1>`; its photo is eager with high fetch priority.
+- **Decision:** Splide for behaviour, plain CSS for animation (`is-active` and
+  `--i`, in `style.scss`). No Swiper, Slick, GSAP, jQuery or CDN. `FADE` in
+  `view.js` must equal `--rc-fade`.
 
 ## Brand assets (`inc/brand.php`)
 
@@ -83,8 +105,9 @@ locked in both parts.
 
 **No new accent colours. Artwork is the colour; the UI stays neutral.**
 
-Fonts: `display` = Bodoni Moda (headings, italics for emphasis),
-`body` = Instrument Sans. Self-hosted in `assets/fonts/`. Do not add Google
+Fonts: `display` = Bodoni Moda (variable weight + optical size, headings,
+italics for emphasis; `font-optical-sizing: auto`), `body` = Instrument Sans
+(labels and buttons SemiBold, uppercase, 0.14em). Self-hosted in `assets/fonts/`. Do not add Google
 Fonts or any other font.
 
 Font size slugs: `label`, `small`, `medium`, `large`, `display-s`,
@@ -93,7 +116,7 @@ Layout: content 760px, wide 1200px. Buttons are square (no radius),
 uppercase, letter-spaced. Shadow preset: `frame`.
 
 Art direction: a gallery, not a catalogue. Calm off-white walls, lots of
-space, big light serif headlines, every poster shown matted and framed with a
+space, big high-contrast serif headlines, every poster shown matted and framed with a
 soft shadow. Section headers use an "eyebrow" label (`is-style-eyebrow`) above
 the heading, e.g. "01 — Collections".
 
@@ -152,6 +175,8 @@ account. Any new feature must keep him editing content only.
   inherit theme.json styles plus `theme.css`. A custom
   `templates/single-product.html` matching the Figma product page is still to
   do.
+- Product cards read the product attributes *Size* and *Finish*; finish dot
+  colours are `.rc-finish-dot--{slug}` in `theme.css`.
 - Homepage "Now showing" uses the `[products]` shortcode (8 newest, 4 columns).
 - Prices in USD for now. Placeholder prices/specs in patterns must be confirmed
   with the owner before launch.
