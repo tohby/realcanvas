@@ -43,6 +43,29 @@ rearranges it.
 - The cart icon is hidden for logged-out visitors while WooCommerce
   "Coming soon" mode is on. That's WooCommerce, not the theme.
 
+## Page width and gutters
+
+Every width comes from `theme.json`. Change it there and the header, sections,
+hero and footer all follow.
+
+| What | Where in `theme.json` | In CSS and block markup |
+|---|---|---|
+| Sections, header, footer, shop (1200px) | `settings.layout.wideSize` | `var(--wp--style--global--wide-size)` |
+| Reading text: pages, posts, newsletter (760px) | `settings.layout.contentSize` | `var(--wp--style--global--content-size)` |
+| Side gutter, 20px on phones to 120px on desktop | `styles.spacing.padding` | `var(--wp--style--root--padding-left)` / `-right` |
+
+- **A normal section** is a Group with `"align":"full"` (the background
+  reaches the screen edges) and
+  `"layout":{"type":"constrained","contentSize":"var(--wp--style--global--wide-size)"}`
+  (the content doesn't).
+- **Something edge to edge on purpose:** set that block's alignment to *Full
+  width*, inside a section or directly on a page. WordPress cancels the gutter
+  for that block only.
+- The header is a grid, not a constrained group, so `theme.css` works out the
+  same edges for it (`--rc-edge-left`, `--rc-edge-right`).
+- The 1200px header *breakpoint* is a separate number: the width at which the
+  nav stops fitting on one row.
+
 ## Colours and logo
 
 - **One UI accent: `accent` #00706F (teal).** Eyebrow labels, the hero's

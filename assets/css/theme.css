@@ -145,7 +145,7 @@ p.is-style-eyebrow.has-text-align-center {
 
 /* ---------- Announcement bar ------------------------------------------- */
 .rc-announcement {
-	padding-block: 12px;
+	padding: 12px var(--wp--style--root--padding-right) 12px var(--wp--style--root--padding-left);
 	text-align: center;
 }
 @media (max-width: 781px) {
@@ -153,7 +153,13 @@ p.is-style-eyebrow.has-text-align-center {
 }
 
 /* ---------- Header ----------------------------------------------------- */
+/* The header's background runs edge to edge; its content lines up with the
+   sections: the page gutter, or half of what's left beyond the wide size.
+   Both come from theme.json. (% resolves where the variable is used.) */
 .rc-site-header {
+	--rc-edge-left: max(var(--wp--style--root--padding-left), (100% - var(--wp--style--global--wide-size)) / 2);
+	--rc-edge-right: max(var(--wp--style--root--padding-right), (100% - var(--wp--style--global--wide-size)) / 2);
+
 	position: sticky;
 	top: 0;
 	z-index: 50;
@@ -169,7 +175,7 @@ p.is-style-eyebrow.has-text-align-center {
 	align-items: center;
 	column-gap: 1.5rem;
 	position: relative; /* anchors the search field drop-down */
-	padding: 1.5rem var(--wp--style--root--padding-right) 1.5rem var(--wp--style--root--padding-left);
+	padding: 1.5rem var(--rc-edge-right) 1.5rem var(--rc-edge-left);
 }
 /* Logo: core/site-logo, 46px tall, width follows the file's proportions.
    With no logo set, functions.php renders the site title in its place
@@ -349,7 +355,7 @@ p.is-style-eyebrow.has-text-align-center {
 	width: 100% !important;
 	height: 3.5rem;
 	margin: 0;
-	padding: 0 var(--wp--style--root--padding-right) 0 var(--wp--style--root--padding-left);
+	padding: 0 var(--rc-edge-right) 0 var(--rc-edge-left);
 	border: 0;
 	border-top: 1px solid var(--wp--preset--color--line);
 	border-bottom: 1px solid var(--wp--preset--color--line);
@@ -379,8 +385,8 @@ p.is-style-eyebrow.has-text-align-center {
 }
 
 /* ---------- Header: compact (< 1200px) ---------------------------------
-   Below 1200px (the wide size) the logo, five nav links and icons no longer fit on one
-   row with the nav centred, so phones and tablets get the mobile design:
+   Below 1200px the logo, five nav links and icons no longer fit on one row
+   with the nav centred (this is about the row, not the wide size), so phones and tablets get the mobile design:
    one 64px row: [menu][search]  LOGO  [account][cart]. The two side
    columns are both 80px, so the logo stays centred. The icon group is
    flattened (display: contents) so search can move to the left. */
@@ -390,7 +396,9 @@ p.is-style-eyebrow.has-text-align-center {
 		column-gap: 0;
 		min-height: 64px;
 		box-sizing: border-box;
-		padding: 12px 12px 11px; /* 12 + 40 + 11 + 1px border = 64 */
+		padding-block: 12px 11px; /* 12 + 40 + 11 + 1px border = 64 */
+		/* 8px less than the page gutter: the icons, not their hit areas, line up. */
+		padding-inline: calc(var(--rc-edge-left) - 8px) calc(var(--rc-edge-right) - 8px);
 	}
 	.rc-site-header .rc-header-bar > .rc-header-icons {
 		display: contents; /* beats core's `body .is-layout-flex` */

@@ -14,10 +14,12 @@ $rc_first = 0 === (int) ( $block->context['realcanvas/slideIndex'] ?? 0 );
 $rc_tag   = $rc_first ? 'h1' : 'h2';
 $rc_text  = static fn( $key ) => trim( wp_strip_all_tags( $attributes[ $key ] ?? '' ) );
 
+// The photo is 48.3334% of the wide size, or about 41vw until that is reached.
+$rc_wide      = wp_get_global_settings( array( 'layout', 'wideSize' ) );
 $rc_img_attrs = array(
 	'class'   => 'rc-slide__img',
 	'alt'     => $rc_text( 'imageAlt' ),
-	'sizes'   => '(max-width: 1023px) calc(100vw - 40px), (max-width: 1440px) 41vw, 580px',
+	'sizes'   => "(max-width: 1023px) calc(100vw - 40px), min(41vw, calc({$rc_wide} * 0.483334))",
 	'loading' => $rc_first ? 'eager' : 'lazy',
 );
 if ( $rc_first ) {

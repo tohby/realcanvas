@@ -14,7 +14,7 @@ $finishes = array(
 	array( 'Brushed Brass', 'brushed-brass', '+$25' ),
 );
 ?>
-<!-- wp:group {"metadata":{"name":"Frame finishes"},"templateLock":"contentOnly","align":"full","backgroundColor":"paper","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1200px"}} -->
+<!-- wp:group {"metadata":{"name":"Frame finishes"},"templateLock":"contentOnly","align":"full","backgroundColor":"paper","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"var(--wp--style--global--wide-size)"}} -->
 <div class="wp-block-group alignfull has-paper-background-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:columns {"verticalAlignment":"center","className":"rc-finishes"} -->
 <div class="wp-block-columns are-vertically-aligned-center rc-finishes"><!-- wp:column {"verticalAlignment":"center","width":"41.34%","className":"rc-stack"} -->
 <div class="wp-block-column is-vertically-aligned-center rc-stack" style="flex-basis:41.34%"><!-- wp:paragraph {"className":"is-style-eyebrow"} -->

@@ -112,7 +112,12 @@ Fonts or any other font.
 
 Font size slugs: `label`, `small`, `medium`, `large`, `display-s`,
 `display-m`, `display-l`, `display-xl`. Spacing slugs: `10`–`60`.
-Layout: content 760px, wide 1200px. Buttons are square (no radius),
+Layout: content 760px, wide 1200px, set only in `theme.json`
+(`settings.layout`; gutter in `styles.spacing.padding`). Never type those
+numbers anywhere else: sections use
+`"contentSize":"var(--wp--style--global--wide-size)"`, CSS uses the same
+variable, the header uses `--rc-edge-left/right`. Edge-to-edge blocks use
+`"align":"full"`, never `100vw` or negative margins. Buttons are square (no radius),
 uppercase, letter-spaced. Shadow preset: `frame`.
 
 Art direction: a gallery, not a catalogue. Calm off-white walls, lots of

@@ -10,7 +10,7 @@
 // The sign-up form is a MailPoet form. With none set up yet, a button stands in.
 $form_id = realcanvas_newsletter_form_id();
 ?>
-<!-- wp:group {"metadata":{"name":"Newsletter"},"templateLock":"contentOnly","align":"full","className":"rc-newsletter","backgroundColor":"wall-deep","layout":{"type":"constrained","contentSize":"640px"}} -->
+<!-- wp:group {"metadata":{"name":"Newsletter"},"templateLock":"contentOnly","align":"full","className":"rc-newsletter","backgroundColor":"wall-deep","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull rc-newsletter has-wall-deep-background-color has-background"><!-- wp:paragraph {"align":"center","className":"is-style-eyebrow"} -->
 <p class="has-text-align-center is-style-eyebrow">Members get first look</p>
 <!-- /wp:paragraph -->

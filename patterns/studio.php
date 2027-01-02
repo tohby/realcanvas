@@ -12,7 +12,7 @@ $steps = array(
 	array( 'iii.', 'Hang it up', 'Arrives wrapped, wired and ready for the wall.' ),
 );
 ?>
-<!-- wp:group {"metadata":{"name":"Studio story"},"templateLock":"contentOnly","align":"full","backgroundColor":"ink","textColor":"paper","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1200px"}} -->
+<!-- wp:group {"metadata":{"name":"Studio story"},"templateLock":"contentOnly","align":"full","backgroundColor":"ink","textColor":"paper","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"var(--wp--style--global--wide-size)"}} -->
 <div class="wp-block-group alignfull has-paper-color has-ink-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:columns {"verticalAlignment":"center","className":"rc-studio"} -->
 <div class="wp-block-columns are-vertically-aligned-center rc-studio"><!-- wp:column {"verticalAlignment":"center"} -->
 <div class="wp-block-column is-vertically-aligned-center"><!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->

@@ -16,7 +16,7 @@
 
 .rc-hero__inner {
 	position: relative;
-	max-width: 1200px;
+	max-width: var(--wp--style--global--wide-size);
 	margin-inline: auto;
 }
 

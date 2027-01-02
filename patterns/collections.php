@@ -13,7 +13,7 @@ $rooms = array(
 	array( 'Quotes', 'quotes', 'art-quotes.png' ),
 );
 ?>
-<!-- wp:group {"metadata":{"name":"Collections"},"templateLock":"contentOnly","align":"full","anchor":"collections","backgroundColor":"paper","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained","contentSize":"1200px"}} -->
+<!-- wp:group {"metadata":{"name":"Collections"},"templateLock":"contentOnly","align":"full","anchor":"collections","backgroundColor":"paper","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained","contentSize":"var(--wp--style--global--wide-size)"}} -->
 <div id="collections" class="wp-block-group alignfull has-paper-background-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:group {"className":"rc-section-head","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
 <div class="wp-block-group rc-section-head"><!-- wp:group {"style":{"spacing":{"blockGap":"1.125rem"}},"layout":{"type":"flex","orientation":"vertical"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow"} -->
